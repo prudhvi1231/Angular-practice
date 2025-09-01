@@ -1,0 +1,99 @@
+<div class="p-2 border-2 border-danger w-100" style="color: black;">
+<div class="card" >
+
+<!-- app.component.html -->
+<h2>Search Example</h2>
+
+<input type="text" [(ngModel)]="searchText" placeholder="Search name" (click)="onSearch()">
+<!-- <button >Search</button> -->
+
+<div *ngIf="showResults">
+  <ul>
+    <li *ngFor="let name of names | filter:searchText">{{ name }}</li>
+  </ul>
+
+  <!-- If no data found -->
+  <p *ngIf="(names | filter:searchText).length === 0">No data available</p>
+</div>
+
+
+
+    <input type="number" [(ngModel)]="amount" placeholder="Enter amount" />
+
+<p>Formatted: {{ amount | numbers }}</p>
+
+    <h1>
+        <ul>
+            <li *ngFor="let i of filtered">
+                
+                <h6>{{i.category | titlecase}}</h6>
+              <h6>{{i.price | currency}}</h6>
+              <h6>
+                <img [src]="i.image" alt="">
+              </h6>
+            
+
+            </li>
+        </ul>
+    </h1>
+    
+    <div class="card-header" >
+        <h1>Angular Application</h1>
+        <label for="">recived from Parent</label>
+        <h1>{{receivedFromChild}}</h1>
+    </div>
+
+    <div class="card-body">
+        <form [formGroup]="userform">
+   <label for="" class="form-control">username:
+    <input type="text" placeholder="username" formControlName="username">
+   </label>
+
+    <label for="" class="form-control">password:
+    <input type="text" placeholder="password" formControlName="password">
+   </label>
+   <button (click)="submit()">submit</button>
+
+  <div class="w-50">
+<app-add-to-cart [child]="parenttochild" [child2]="parenttochild2" (sendToParent)="handleChildData($event)"></app-add-to-cart>
+</div>
+</form>
+    </div>
+</div>
+</div>
+
+<div>
+    <label for="">sending from parent to child with subject</label>
+    <input type="text" [(ngModel)]="inputvalue">
+    <button class="btn btn-success" (click)="send()">send to child</button>
+</div>
+
+
+<div>
+    <label for=""> sending from parent to  child behaviour</label>
+    <input type="text" [(ngModel)]="inputbehvalue">
+    <button class="btn btn-warning" (click)="sendbeh()">send  Beheviour subject to child</button>
+</div>
+
+<div>
+    <label for=""> replay subject</label>
+    <input type="text" [(ngModel)]="replayinput">
+    <button class=" btn btn-info" (click)="replaysubject()">send replaysubject to child</button>
+</div>
+<div>
+    <label for=""> async subject</label>
+    <input type="text" [(ngModel)]="asyncinput">
+    <button class="btn btn-success" (click)="asyncsubject()">async value to child</button>
+</div>
+
+<div>
+    <label for=""> Complete async subject</label>
+    <input type="text" [(ngModel)]="asyncinput">
+    <button class="btn btn-success" (click)="completeasync()">async value to child</button>
+</div>
+
+<h1>
+  <ul>
+    <li *ngFor="let i of stored"> {{i}}</li>
+  </ul>  
+   </h1>

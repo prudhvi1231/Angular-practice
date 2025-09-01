@@ -1,0 +1,30 @@
+<div class="card">
+    <div class="card-header">
+<h1>receving from parent</h1>
+<ul>
+    <li *ngFor="let i of parenttochild">{{i}}</li>
+</ul>
+
+
+<h2>behaviour subject parent to child</h2>
+<h4>{{behavioursubmsg}}</h4>
+
+
+
+<h1>Replay message</h1>
+<ul>
+    <li *ngFor="let i of replaymessage">{{i}}</li>
+</ul>
+
+<h1>async message</h1>
+<h2>{{asyncmessage}}</h2>
+        <h3>child application</h3>
+        <div class="card-body">
+         <h1>{{child}}{{child2}}</h1>
+        </div>
+    </div>
+    <div>
+       <input type="text" [(ngModel)]="inputValue" placeholder="Enter product name">
+<button (click)="submit()">Send to Parent</button>
+    </div>
+</div>
