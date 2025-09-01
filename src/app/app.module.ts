@@ -15,6 +15,7 @@ import { NumbersPipe } from './store/numbers.pipe';
 import { Pipe } from '@angular/core';
 import { pipe } from 'rxjs';
 import { FilterPipe } from './filter.pipe';
+import { LoginComponent } from './login/login.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -22,7 +23,8 @@ import { FilterPipe } from './filter.pipe';
     AddToCartComponent,
     CounterComponent,
     NumbersPipe,
-    FilterPipe
+    FilterPipe,
+    LoginComponent
   ],
   imports: [
     BrowserModule,

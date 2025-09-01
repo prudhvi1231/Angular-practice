@@ -4,6 +4,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { debounceTime, observable, switchMap } from 'rxjs';
 import { UsersService } from '../users.service';
 import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-products',
   templateUrl: './products.component.html',
@@ -36,7 +37,7 @@ arr:any=[]
   store:any[]=["02-09-2025"]
   amount: number = 0;
   searchText:string=''
-  constructor(private fb:FormBuilder,private http:HttpClient,private userService:UsersService) { }
+  constructor(private fb:FormBuilder,private http:HttpClient,private userService:UsersService,private router:Router) { }
 
   ngOnInit(): void {
    this.userService.getUserNames().subscribe((res)=>{
@@ -119,5 +120,8 @@ if(!this.userform){
 
   onSearch() {
     this.showResults = true;
+  }
+  back(){
+    this.router.navigate(['/login'])
   }
 }

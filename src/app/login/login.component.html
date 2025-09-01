@@ -1,0 +1,17 @@
+<!-- app.component.html -->
+<div class="login-container">
+  <h2>Login</h2>
+  <div>
+    <label for="">username :</label>
+      <input [(ngModel)]="username" placeholder="Username" />
+
+  </div>
+  <div>
+    <label for="">Password :</label>
+      <input [(ngModel)]="password" type="password" placeholder="Password" />
+  </div>
+  <button class="btn btn-success" (click)="login()">Login</button>
+
+  <p style="color:red">{{ errorMessage }}</p>
+</div>
+
